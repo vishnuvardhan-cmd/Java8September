@@ -1,15 +1,8 @@
-import com.dailycodelearner.ClonableObj;
 import com.dailycodelearner.entity.Employee;
 import com.dailycodelearner.groupby.Java8CollectionTerminalOperation;
-import com.dailycodelearner.terminal.Java8StreamTerminalOperations;
 
 import java.util.*;
-import java.util.function.Function;
-import java.util.function.IntFunction;
-import java.util.function.ToIntBiFunction;
-import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -39,6 +32,7 @@ public class Main {
        Java8CollectionTerminalOperation.groupByEmployeeAgeAndDistinctByNames(employeeList);
 
         Java8CollectionTerminalOperation.groupByEmployeeAgeAndDistinctByNamesReversed(employeeList);
+
 
     }
 }
