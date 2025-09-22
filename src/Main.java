@@ -1,15 +1,8 @@
-import com.dailycodelearner.ClonableObj;
 import com.dailycodelearner.entity.Employee;
-import com.dailycodelearner.groupby.Java8CollectionTerminalOperation;
-import com.dailycodelearner.terminal.Java8StreamTerminalOperations;
+import com.dailycodelearner.collectionUsingStreams.Java8CollectionTerminalOperation;
 
 import java.util.*;
-import java.util.function.Function;
-import java.util.function.IntFunction;
-import java.util.function.ToIntBiFunction;
-import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -36,9 +29,14 @@ public class Main {
         employeeList.add(new Employee("Ravi", 22, Arrays.asList("Hyderabad")));
         employeeList.add(new Employee("Neha", 26, Arrays.asList("Chennai", "Delhi")));
 
-       Java8CollectionTerminalOperation.groupByEmployeeAgeAndDistinctByNames(employeeList);
+        List<Integer> collect = employeeList.stream().map(Employee::getAge).collect(Collectors.toList());
+        Java8CollectionTerminalOperation.summaryStatisticsOfAges(collect);
 
-        Java8CollectionTerminalOperation.groupByEmployeeAgeAndDistinctByNamesReversed(employeeList);
+        Java8CollectionTerminalOperation.findDuplicateElementsUsingSetAdd(collect);
+
+        Java8CollectionTerminalOperation.findDuplicateElementsUsingCollecotsGroupingBy(collect);
+
+        Java8CollectionTerminalOperation.findDuplicateElementsUsingCollectionsFrequency(collect);
 
     }
 }
